@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+publish/
+
+# CDK
+cdk.out/
+cdk.context.json
+
+# IDE and agent config - never ship
+.vs/
+.vscode/
+.idea/
+.kiro/
+*.user
+
+# OS
+.DS_Store
+Thumbs.db

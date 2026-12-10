@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DinnerPlanner.Domain/DinnerPlanner.Domain.csproj" />
+    <Project Path="src/DinnerPlanner.Agents.Shared/DinnerPlanner.Agents.Shared.csproj" />
+    <Project Path="src/DinnerPlanner.Agents.Planner/DinnerPlanner.Agents.Planner.csproj" />
+    <Project Path="src/DinnerPlanner.Agents.Critic/DinnerPlanner.Agents.Critic.csproj" />
+    <Project Path="src/DinnerPlanner.Agents.Concierge/DinnerPlanner.Agents.Concierge.csproj" />
+    <Project Path="src/DinnerPlanner.Tools/DinnerPlanner.Tools.csproj" />
+    <Project Path="src/DinnerPlanner.Ingestion/DinnerPlanner.Ingestion.csproj" />
+    <Project Path="src/DinnerPlanner.Dispatcher/DinnerPlanner.Dispatcher.csproj" />
+    <Project Path="src/DinnerPlanner.Orchestrator/DinnerPlanner.Orchestrator.csproj" />
+    <Project Path="src/DinnerPlanner.Bff/DinnerPlanner.Bff.csproj" />
+    <Project Path="src/DinnerPlanner.WebApp/DinnerPlanner.WebApp.csproj" />
+  </Folder>
+  <Folder Name="/cdk/">
+    <Project Path="cdk/DinnerPlanner.Cdk.csproj" />
+  </Folder>
+</Solution>

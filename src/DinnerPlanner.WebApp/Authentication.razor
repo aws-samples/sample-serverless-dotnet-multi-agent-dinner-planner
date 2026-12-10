@@ -1,0 +1,14 @@
+@* Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. *@
+@* SPDX-License-Identifier: MIT-0 *@
+
+@page "/authentication/{action}"
+
+<RemoteAuthenticatorView Action="@Action" />
+
+@code {
+    /// <summary>
+    /// The sign-in step, such as login or login-callback.
+    /// </summary>
+    [Parameter]
+    public string? Action { get; set; }
+}

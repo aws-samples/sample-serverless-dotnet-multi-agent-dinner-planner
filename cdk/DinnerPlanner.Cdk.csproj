@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>Exe</OutputType>
+    <RollForward>Major</RollForward>
+    <!-- cdk.out holds staged copies of src for the agent images; compiling them breaks the build. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);cdk.out/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Amazon.CDK.Lib" Version="2.275.0" />
+    <PackageReference Include="Amazon.CDK.AWS.Lambda.DotNet" Version="0.0.6" />
+    <PackageReference Include="Constructs" Version="10.8.1" />
+  </ItemGroup>
+
+</Project>

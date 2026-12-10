@@ -1,0 +1,14 @@
+{
+  "household": "Two adults and two children, aged 8 and 11",
+  "weeklyDinnerBudget": 200,
+  "currency": "USD",
+  "dislikes": ["shellfish", "mushrooms"],
+  "preferences": [
+    "Weeknight dinners ready in 45 minutes or less",
+    "At least one vegetarian dinner a week"
+  ],
+  "weeklyRoutines": [
+    { "days": ["Tuesday", "Thursday"], "note": "Soccer practice until 6 PM, needs a quick dinner" },
+    { "days": ["Friday"], "note": "Taco night" }
+  ]
+}

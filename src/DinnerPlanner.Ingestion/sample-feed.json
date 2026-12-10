@@ -1,0 +1,77 @@
+[
+  {
+    "offers": [
+      { "item": "Chicken thighs", "price": 7.50, "unit": "2 lb" },
+      { "item": "Ground beef", "price": 6.00, "unit": "1 lb", "dealText": "2 for USD $11.00" },
+      { "item": "Salmon fillets", "price": 11.00, "unit": "1 lb" },
+      { "item": "Ready-made lasagna, frozen", "price": 5.50, "unit": "2 lb", "dealText": "2 for USD $9.90" },
+      { "item": "Flour tortillas", "price": 2.50, "unit": "10 pack" },
+      { "item": "Shredded cheddar", "price": 3.50, "unit": "8 oz" },
+      { "item": "Spaghetti", "price": 1.50, "unit": "1 lb" },
+      { "item": "Crushed tomatoes", "price": 1.50, "unit": "28 oz", "dealText": "3 for USD $3.50" },
+      { "item": "Jasmine rice", "price": 4.00, "unit": "2 lb" },
+      { "item": "Peanut satay sauce", "price": 3.00, "unit": "12 oz" },
+      { "item": "Broccoli", "price": 2.00, "unit": "1 lb" },
+      { "item": "Bell peppers", "price": 3.00, "unit": "3 pack" },
+      { "item": "Sweet potatoes", "price": 2.50, "unit": "2 lb" },
+      { "item": "Avocados", "price": 4.00, "unit": "4 pack" }
+    ],
+    "schoolLunches": [
+      "Spaghetti bolognese",
+      "Chicken curry with rice",
+      "Vegetable lasagna",
+      "Fish sticks with mashed potatoes",
+      "Tomato soup with grilled cheese"
+    ]
+  },
+  {
+    "offers": [
+      { "item": "Pork tenderloin", "price": 8.00, "unit": "1.5 lb" },
+      { "item": "Whole chicken", "price": 9.00, "unit": "4 lb" },
+      { "item": "Shrimp, peeled", "price": 9.50, "unit": "1 lb" },
+      { "item": "Cod fillets", "price": 10.00, "unit": "1 lb" },
+      { "item": "Pizza dough", "price": 3.00, "unit": "1 lb", "dealText": "2 for USD $5.00" },
+      { "item": "Mozzarella", "price": 4.00, "unit": "8 oz" },
+      { "item": "Large eggs", "price": 3.00, "unit": "12 pack" },
+      { "item": "Penne", "price": 1.50, "unit": "1 lb" },
+      { "item": "Canned chickpeas", "price": 1.00, "unit": "15 oz", "dealText": "4 for USD $3.00" },
+      { "item": "Coconut milk", "price": 2.00, "unit": "13.5 oz" },
+      { "item": "Ground turkey", "price": 5.50, "unit": "1 lb" },
+      { "item": "Baby spinach", "price": 3.00, "unit": "5 oz" },
+      { "item": "Carrots", "price": 1.50, "unit": "2 lb" },
+      { "item": "Taco seasoning", "price": 1.00, "unit": "1 oz" }
+    ],
+    "schoolLunches": [
+      "Chicken nuggets with fries",
+      "Beef stew with potatoes",
+      "Macaroni and cheese",
+      "Turkey meatballs with rice",
+      "Pancakes with berries"
+    ]
+  },
+  {
+    "offers": [
+      { "item": "Beef sirloin strips", "price": 9.00, "unit": "1 lb" },
+      { "item": "Chicken breasts", "price": 8.50, "unit": "2 lb", "dealText": "2 for USD $15.00" },
+      { "item": "Pork sausages", "price": 5.00, "unit": "1 lb" },
+      { "item": "Halloumi", "price": 5.00, "unit": "8 oz" },
+      { "item": "Egg noodles", "price": 2.00, "unit": "1 lb" },
+      { "item": "Hard taco shells", "price": 2.50, "unit": "12 pack" },
+      { "item": "Black beans", "price": 1.00, "unit": "15 oz", "dealText": "3 for USD $2.50" },
+      { "item": "Basmati rice", "price": 4.50, "unit": "2 lb" },
+      { "item": "Frozen peas", "price": 2.00, "unit": "1 lb" },
+      { "item": "Zucchini", "price": 2.00, "unit": "2 pack" },
+      { "item": "Potatoes", "price": 3.00, "unit": "5 lb" },
+      { "item": "Lemons", "price": 2.00, "unit": "4 pack" },
+      { "item": "Greek yogurt", "price": 3.50, "unit": "32 oz" },
+      { "item": "Sour cream", "price": 2.00, "unit": "16 oz" }
+    ],
+    "schoolLunches": [
+      "Chicken noodle soup",
+      "Pork schnitzel with potatoes",
+      "Bean chili with rice",
+      "Salmon with boiled potatoes",
+      "Cheese pizza"
+    ]
+  }
+]

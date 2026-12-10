@@ -1,0 +1,33 @@
+@* Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. *@
+@* SPDX-License-Identifier: MIT-0 *@
+
+@inherits LayoutComponentBase
+@inject AppConfig Config
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+<header>
+    <h1>Dinner planner</h1>
+    <AuthorizeView>
+        <Authorized>
+            <span class="user">@context.User.FindFirst("email")?.Value</span>
+            <button class="link" @onclick="SignOutAsync">Sign out</button>
+        </Authorized>
+    </AuthorizeView>
+</header>
+
+<main>
+    @Body
+</main>
+
+@code {
+    /// <summary>
+    /// Signs out. Cognito publishes no end-session endpoint, so the app clears its tokens and goes to the
+    /// Cognito logout URL, which also ends the managed login session.
+    /// </summary>
+    private async Task SignOutAsync()
+    {
+        await JS.InvokeVoidAsync("sessionStorage.clear");
+        Navigation.NavigateTo(Config.SignOutUrl, forceLoad: true);
+    }
+}

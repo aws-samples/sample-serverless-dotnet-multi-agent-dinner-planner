@@ -1,0 +1,14 @@
+@* Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. *@
+@* SPDX-License-Identifier: MIT-0 *@
+
+@inject NavigationManager Navigation
+
+@code {
+    /// <summary>
+    /// Sends the browser to the Cognito sign-in page.
+    /// </summary>
+    protected override void OnInitialized()
+    {
+        Navigation.NavigateToLogin("authentication/login");
+    }
+}

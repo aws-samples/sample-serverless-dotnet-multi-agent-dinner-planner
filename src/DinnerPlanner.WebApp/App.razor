@@ -1,0 +1,20 @@
+@* Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. *@
+@* SPDX-License-Identifier: MIT-0 *@
+
+<Router AppAssembly="typeof(App).Assembly">
+    <Found Context="routeData">
+        <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)">
+            <NotAuthorized>
+                <RedirectToLogin />
+            </NotAuthorized>
+            <Authorizing>
+                <p class="status">Signing in...</p>
+            </Authorizing>
+        </AuthorizeRouteView>
+    </Found>
+    <NotFound>
+        <LayoutView Layout="typeof(MainLayout)">
+            <p class="status">Page not found.</p>
+        </LayoutView>
+    </NotFound>
+</Router>

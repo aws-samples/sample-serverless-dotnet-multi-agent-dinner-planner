@@ -1,0 +1,128 @@
+@* Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. *@
+@* SPDX-License-Identifier: MIT-0 *@
+
+@page "/"
+@attribute [Authorize]
+@inject ChatClient ChatClient
+
+<div class="transcript">
+    @* column-reverse keeps the newest message in view as the reply streams in. *@
+    <div>
+        @if (_messages.Count == 0)
+        {
+            <p class="status">Ask about next week's dinners, or tell me what's changed.</p>
+        }
+
+        @foreach (ChatMessage message in _messages)
+        {
+            <div class="message @(message.FromFamily ? "family" : "concierge")">
+                @* Replies are model output, so they're shown as plain text, which Blazor HTML-encodes. *@
+                @if (!message.FromFamily && message.Text.Length == 0 && message.Error is null)
+                {
+                    <span class="typing"><span></span><span></span><span></span></span>
+                }
+                else
+                {
+                    @message.Text
+                }
+
+                @if (message.Error is not null)
+                {
+                    <p class="error">@message.Error</p>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<div class="suggestions">
+    @foreach (string suggestion in Suggestions)
+    {
+        <button type="button" disabled="@_sending" @onclick="() => SendAsync(suggestion)">@suggestion</button>
+    }
+</div>
+
+<form class="composer" @onsubmit="() => SendAsync(_input)">
+    @* bind:event="oninput" updates _input on every keystroke, so the Send button enables as you type.
+       The input stays editable during a reply; only sending waits. *@
+    <input @bind="_input" @bind:event="oninput" placeholder="Message the Concierge" maxlength="2000" />
+    <button type="submit" aria-label="Send" title="Send" disabled="@(_sending || string.IsNullOrWhiteSpace(_input))">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" /></svg>
+    </button>
+</form>
+
+@code {
+    private static readonly string[] Suggestions =
+    [
+        "What's for dinner next week?",
+        "Movie night on Saturday: what should we buy from this week's offers?",
+        "We have guests for dinner next Saturday",
+        "Last night's dinner was a hit, 5 stars!",
+    ];
+
+    // A new token per page load starts a new conversation; turns in this window share one.
+    private readonly string _sessionToken = Guid.NewGuid().ToString("N");
+    private readonly List<ChatMessage> _messages = [];
+    private string _input = string.Empty;
+    private bool _sending;
+
+    /// <summary>
+    /// Sends a message and streams the reply into the transcript.
+    /// </summary>
+    /// <param name="text">The message.</param>
+    private async Task SendAsync(string text)
+    {
+        if (_sending || string.IsNullOrWhiteSpace(text))
+        {
+            return;
+        }
+
+        _sending = true;
+        _input = string.Empty;
+        _messages.Add(new ChatMessage(FromFamily: true) { Text = text.Trim() });
+        var reply = new ChatMessage(FromFamily: false);
+        _messages.Add(reply);
+
+        // Let the typing indicator render before the first chunk arrives.
+        StateHasChanged();
+        await Task.Yield();
+
+        try
+        {
+            await foreach (string chunk in ChatClient.StreamAsync(text.Trim(), _sessionToken))
+            {
+                reply.Text += chunk;
+                StateHasChanged();
+            }
+        }
+        catch (AccessTokenNotAvailableException ex)
+        {
+            ex.Redirect();
+        }
+        catch (Exception ex) when (ex is ChatException or HttpRequestException)
+        {
+            reply.Error = ex is ChatException ? ex.Message : "The chat connection failed. Please try again.";
+        }
+        finally
+        {
+            _sending = false;
+        }
+    }
+
+    /// <summary>
+    /// One message in the transcript.
+    /// </summary>
+    /// <param name="FromFamily">True for the family's message, false for the Concierge's reply.</param>
+    private sealed record ChatMessage(bool FromFamily)
+    {
+        /// <summary>
+        /// The message text. A reply grows as it streams in.
+        /// </summary>
+        public string Text { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The error, when the reply failed.
+        /// </summary>
+        public string? Error { get; set; }
+    }
+}

@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+DinnerPlanner.Bff/
+DinnerPlanner.Dispatcher/
+DinnerPlanner.Ingestion/
+DinnerPlanner.Orchestrator/
+DinnerPlanner.Tools/
+DinnerPlanner.WebApp/
